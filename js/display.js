@@ -3,7 +3,9 @@
 // The TV is the only place the board lives. It is saved to this browser after every change, so a
 // reload or a crash loses nothing. Phones send commands (display-remote.js), which come in through
 // perform(), and get the whole board back in the TV's status. If the board is open twice in this
-// browser, only one copy has the remote (one-board.js).
+// browser, only one copy has the remote (one-board.js). Every time the site opens, a splash first asks
+// whether this device is the big screen or the remote, and the board only takes the remote once it is
+// the big screen.
 //
 // Rendering rule: rows are created once per team and then only patched or moved. Recreating them
 // would replay the entrance animation and lose the reorder glide, the score roll-up and the
@@ -381,6 +383,26 @@ function pause(){
   $('paused').hidden = false;
 }
 
+// ================================================================ the splash: big screen or remote?
+
+// The splash is up unless the address has ?display (index.html's first script). The board takes the remote
+// only once this device is the big screen, so a phone on its way to being the remote never makes a room
+// code, connects to the relays or takes the remote from a board in another tab. After that the board keeps
+// it: if Back brings the splash up again, the board carries on behind it, and taps from a phone still count.
+let copies = null;
+function syncSplash(){
+  const choosing = !new URLSearchParams(location.search).has('display');
+  document.documentElement.classList.toggle('choosing', choosing);
+  if(!choosing) copies ??= oneBoard({ onActive: takeRemote, onPaused: pause });
+}
+// Choosing the big screen moves to ?display, so the browser's Back button brings the splash back.
+$('splashBoard').addEventListener('click', () => {
+  history.pushState(null, '', '?display' + location.hash);
+  syncSplash();
+});
+$('splashRemote').addEventListener('click', () => { location.href = 'remote.html'; });
+addEventListener('popstate', syncSplash);
+
 // ================================================================ start
 
 window.addEventListener('resize', () => applyColumns());
@@ -388,5 +410,5 @@ render();
 // The stage is laid out at a fixed size and scaled to fit the screen, whatever its shape (util.js). After the
 // first drawing, so the first fit is the right one. (Nothing before it moves rows, which needs the scale.)
 const stageFit = fitStage($('app'), $('stage'), 24);
-const copies = oneBoard({ onActive: takeRemote, onPaused: pause });
-$('pausedTake').addEventListener('click', () => copies.claim());
+syncSplash();
+$('pausedTake').addEventListener('click', () => copies?.claim());

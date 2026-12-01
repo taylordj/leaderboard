@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  // Every time the site is opened, a splash asks whether this device is the big screen or the remote
+  // (#splash, wired in display.js). Nothing is remembered.
+  //   ?display    the big screen: no splash. Choosing "The big screen" moves here, so Back returns to the
+  //               splash; the remote's "Show the board on this device instead" links here.
+  if(!new URLSearchParams(location.search).has('display')) document.documentElement.classList.add('choosing');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="A live leaderboard for a quiz night: the board goes on the TV, and you run it from your phone.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,10 +31,30 @@
 <script type="module" src="js/display.js"></script>
 </head>
 <body>
+<!-- Every time the site opens: is this device the big screen or the remote? (The script at the top decides whether to show this.) -->
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+  <div class="splash-inner">
+    <h1 class="shimmer-title splash-title" id="splashTitle">Dan's Quiz Leaderboard</h1>
+    <p class="splash-sub">What is this device for?</p>
+    <div class="splash-choices">
+      <button type="button" class="splash-choice" id="splashBoard">
+        <span class="splash-icon" aria-hidden="true">🖥️</span>
+        <span class="splash-label">The big screen</span>
+        <span class="splash-note">Shows the board to everyone. Best on a TV, or a laptop connected to one.</span>
+      </button>
+      <button type="button" class="splash-choice remote" id="splashRemote">
+        <span class="splash-icon" aria-hidden="true">📱</span>
+        <span class="splash-label">The remote</span>
+        <span class="splash-note">Runs the board: scores, powerups and the reveal. Best on a phone.</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="app">
   <div id="stage">
     <header class="hero">
-      <h1 class="game-title" id="title"></h1>
+      <h1 class="shimmer-title game-title" id="title"></h1>
       <div class="tagline" id="tagline" hidden><span class="hidden-chip" id="hiddenChip">🙈 Scores hidden until the reveal</span></div>
     </header>
     <section class="board-card">

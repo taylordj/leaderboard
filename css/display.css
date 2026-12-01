@@ -32,16 +32,17 @@ body::after{
 
 /* ---------- title ---------- */
 .hero{ padding:0 0 22px; text-align:center; }
-/* gold and white, with a slow shimmer running through it */
-.game-title{
-  margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  font-family:var(--font-display); font-weight:600; font-size:68px; line-height:1; letter-spacing:0.02em;
+/* gold and white, with a slow shimmer running through it: the board's title, and the splash's */
+.shimmer-title{
+  margin:0;
+  font-family:var(--font-display); font-weight:600; line-height:1; letter-spacing:0.02em;
   background:linear-gradient(120deg, var(--text) 0%, var(--gold) 30%, var(--text) 60%, var(--gold) 90%);
   background-size:200% 100%;
   -webkit-background-clip:text; background-clip:text; color:transparent;
   animation:title-shimmer 12s ease-in-out infinite;
 }
 @keyframes title-shimmer{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
+.game-title{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:68px; }
 #stage.two-col .game-title{ font-size:80px; }
 /* under the title only while the scores are hidden */
 .tagline{ display:flex; justify-content:center; align-items:center; height:34px; margin-top:10px; }
@@ -240,6 +241,43 @@ body::after{
 }
 .rc-chip:hover, .rc-chip:focus-visible, .rc-chip.attention{ opacity:1; }
 .rc-icon{ font-size:0.95rem; letter-spacing:0; }
+
+/* ---------- splash: big screen or remote? ----------
+   index.html's first script adds .choosing to <html> every time the page opens (unless ?display). The splash sits
+   outside #stage, so it sizes itself to the screen (it must work on a phone held upright too). While it is up,
+   nothing else on the page shows or takes a tap: not the board, the chip, a dialog, a toast or confetti. */
+.splash{ display:none; }
+html.choosing .splash{
+  position:fixed; inset:0; z-index:10002; display:flex; overflow-y:auto;
+  padding:calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 16px)
+          calc(env(safe-area-inset-bottom, 0px) + 24px) calc(env(safe-area-inset-left, 0px) + 16px);
+}
+html.choosing body > :not(.splash){ visibility:hidden; }
+.splash-inner{ width:100%; max-width:760px; margin:auto; text-align:center; animation:fadeIn .35s ease; }
+.splash-title{ font-size:clamp(2.6rem, 9vw, 4.6rem); }
+.splash-sub{ margin:14px 0 22px; color:var(--muted); font-size:1.05rem; font-weight:600; }
+.splash-choices{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+.splash-choice{
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:24px 20px;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-card); box-shadow:var(--shadow);
+  color:var(--text); font-family:var(--font-body);
+  transition:border-color .15s ease, transform .08s ease;
+}
+.splash-choice:focus-visible{ border-color:var(--gold); }
+.splash-choice.remote:focus-visible{ border-color:var(--green); }
+.splash-choice:active{ transform:scale(0.98); }
+.splash-icon{ font-size:2.4rem; line-height:1; }
+.splash-label{
+  font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:2.4rem; letter-spacing:0.02em; line-height:1;
+  color:var(--gold);
+}
+.splash-choice.remote .splash-label{ color:var(--green); }
+.splash-note{ max-width:30ch; color:var(--muted); font-size:0.9rem; line-height:1.4; }
+/* only with a mouse or trackpad (on a touch screen a hover sticks after a tap) */
+@media (hover: hover){
+  .splash-choice:hover{ border-color:var(--gold); }
+  .splash-choice.remote:hover{ border-color:var(--green); }
+}
 
 /* ---------- dialogs ----------
    The dialogs, the pairing dialog and its toast are in base.css. */

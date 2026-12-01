@@ -6,8 +6,8 @@ A live leaderboard for a quiz night: the board goes on the TV, and you run it fr
 
 ## Quick start
 
-1. Open the site on the TV. It shows a QR code.
-2. Scan the code with your phone.
+1. Open the site on the TV and choose **The big screen**. It shows a QR code.
+2. Scan the code with your phone. (Or open the site on the phone, choose **The remote** and type the code.)
 3. On the phone, tap **⚙ Setup** to add your teams, powerups and title.
 4. Tap **+** or **−** on a team to score. Tap a team's name for other amounts and its powerups.
 5. **↶ Undo** takes back the last change. The button names it (**Undo: +1 Team Alpha**), and each tap takes back
@@ -25,6 +25,8 @@ one again. While you reveal, scores are locked and your phone ticks ✓ each tea
 - Each tap shows on your phone at once, in gold until the TV confirms it. A tap the TV hasn't confirmed is sent
   again, and if the TV made no change, or still hasn't confirmed it after a few seconds, your phone says so.
 - Scores are saved on the TV's computer, so reloading the page loses nothing.
+- Pressed Back on the TV? The first page comes back. Choose **The big screen** to return to the board, which
+  has kept up with your phone meanwhile.
 - Tap **📡** on the TV to see the QR code again, or to run the remote on the TV's computer.
 
 ## Configuration
