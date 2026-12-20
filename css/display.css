@@ -4,58 +4,39 @@
    list of teams being blown up to fill the screen. Sizes inside #stage are plain px for that reason: do
    not add viewport-based sizes there.
 
-   Motion: idle motion is slow and faint (a colour drift, the leader's glow and a few shimmers), so
-   that the moments that matter, a score changing, teams swapping places or a powerup being used,
-   stand out. */
+   Motion: idle motion is faint (the title's shimmer, the leader's glow and a few glints), so that the
+   moments that matter, a score changing, teams swapping places or a powerup being used, stand out. */
 
-/* a soft, slow drift of colour behind everything, on its own layer so it never affects layout */
-body::after{
-  content:""; position:fixed; inset:-25%; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(123,140,255,0.13), transparent 46%),
-    radial-gradient(circle at 82% 18%, rgba(245,180,0,0.08),  transparent 44%),
-    radial-gradient(circle at 66% 78%, rgba(56,201,192,0.10), transparent 46%),
-    radial-gradient(circle at 22% 82%, rgba(255,92,122,0.08), transparent 44%);
-  filter:blur(28px);
-  animation:aurora 40s ease-in-out infinite;
-}
-@keyframes aurora{
-  0%,100%{ transform:translate3d(0,0,0) scale(1) rotate(0deg); }
-  25%{ transform:translate3d(2.5%,-2%,0) scale(1.09) rotate(1.2deg); }
-  50%{ transform:translate3d(-1.5%,2.5%,0) scale(1.04) rotate(-1deg); }
-  75%{ transform:translate3d(-2.5%,-1%,0) scale(1.11) rotate(0.6deg); }
-}
-
-#app{ z-index:1; }   /* above the drift */
 #stage{ width:1100px; min-height:720px; display:flex; flex-direction:column; justify-content:center; }
 #stage.two-col{ width:2040px; }
 
 /* ---------- title ---------- */
 .hero{ padding:0 0 22px; text-align:center; }
-/* gold and white, with a slow shimmer running through it: the board's title, and the splash's */
+/* gold and white, with a shimmer running through it: the board's title, and the splash's. Bold from the
+   h1, and shimmering at the same pace, as in Beat the Clock (the browser thickens Bebas Neue's one weight). */
 .shimmer-title{
   margin:0;
-  font-family:var(--font-display); font-weight:600; line-height:1; letter-spacing:0.02em;
-  background:linear-gradient(120deg, var(--text) 0%, var(--gold) 30%, var(--text) 60%, var(--gold) 90%);
+  font-family:var(--font-display); line-height:0.95; letter-spacing:0.03em;
+  background:linear-gradient(120deg, var(--title-white) 0%, var(--gold) 30%, var(--title-white) 60%, var(--gold) 90%);
   background-size:200% 100%;
   -webkit-background-clip:text; background-clip:text; color:transparent;
-  animation:title-shimmer 12s ease-in-out infinite;
+  animation:title-shimmer 3.4s ease-in-out infinite;
 }
 @keyframes title-shimmer{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
-.game-title{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:68px; }
-#stage.two-col .game-title{ font-size:80px; }
+.game-title{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:64px; }
+#stage.two-col .game-title{ font-size:75px; }
 /* under the title only while the scores are hidden */
 .tagline{ display:flex; justify-content:center; align-items:center; height:34px; margin-top:10px; }
 .hidden-chip{
   padding:5px 16px; border-radius:999px; white-space:nowrap;
   font-size:15px; font-weight:700; color:var(--gold);
-  background:var(--gold-soft); border:1px solid rgba(245,180,0,0.45);
+  background:var(--gold-soft); border:1px solid rgba(231,183,64,0.45);
 }
 
 /* ---------- the card ---------- */
 .board-card{
   width:calc(100% - 160px); margin:0 auto; padding:18px 22px 22px;
-  background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-card); box-shadow:var(--shadow);
 }
 .board-label{
   margin:0 0 12px 4px;
@@ -79,15 +60,15 @@ body::after{
   min-height:64px; padding:8px 18px 8px 10px;
   background:var(--panel-2); border:1px solid var(--line); border-radius:12px;
 }
-.row.is-leader{ border-color:rgba(245,180,0,0.5); animation:leader-glow 2.8s ease-in-out infinite; }
+.row.is-leader{ border-color:rgba(231,183,64,0.5); animation:leader-glow 2.8s ease-in-out infinite; }
 @keyframes leader-glow{
-  0%,100%{ box-shadow:0 0 0 1px rgba(245,180,0,0.12), 0 0 10px rgba(245,180,0,0.08); }
-  50%{ box-shadow:0 0 0 1px rgba(245,180,0,0.28), 0 0 18px rgba(245,180,0,0.2); }
+  0%,100%{ box-shadow:0 0 0 1px rgba(231,183,64,0.12), 0 0 10px rgba(231,183,64,0.08); }
+  50%{ box-shadow:0 0 0 1px rgba(231,183,64,0.28), 0 0 18px rgba(231,183,64,0.2); }
 }
 /* a faint sheen drifting across the leader's row now and then */
 .row.is-leader::before{
   content:""; position:absolute; top:0; left:0; width:35%; height:100%; pointer-events:none;
-  background:linear-gradient(100deg, transparent, rgba(245,180,0,0.09), transparent);
+  background:linear-gradient(100deg, transparent, rgba(231,183,64,0.09), transparent);
   animation:row-sheen 7s ease-in-out infinite;
 }
 @keyframes row-sheen{ 0%{ transform:translateX(-110%); } 50%,100%{ transform:translateX(300%); } }
@@ -109,8 +90,8 @@ body::after{
   animation:fx-wash .9s ease-out forwards;
 }
 .row.fx-gain::after{
-  background:radial-gradient(ellipse at center, rgba(111,221,139,0.30), transparent 72%);
-  box-shadow:inset 0 0 0 2px rgba(111,221,139,0.75);
+  background:radial-gradient(ellipse at center, rgba(62,198,224,0.30), transparent 72%);
+  box-shadow:inset 0 0 0 2px rgba(62,198,224,0.75);
 }
 .row.fx-loss::after{
   background:radial-gradient(ellipse at center, rgba(255,92,122,0.30), transparent 72%);
@@ -125,7 +106,7 @@ body::after{
 }
 
 /* ---- rank ---- */
-.rank{ text-align:center; font-family:var(--font-display); font-weight:600; font-size:26px; line-height:1; color:var(--muted); }
+.rank{ text-align:center; font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:24px; line-height:1; color:var(--muted); }
 .rank.medal{ font-size:28px; }
 
 /* ---- name and bar ---- */
@@ -166,7 +147,7 @@ body::after{
     transparent calc(50% - 1px), var(--red) calc(50% - 1px),
     var(--red) calc(50% + 1px), transparent calc(50% + 1px));
 }
-/* using or giving back a powerup flares (red out, green back) and the strike resolves out of it */
+/* using or giving back a powerup flares (red out, teal back) and the strike resolves out of it */
 .badge.fx-used{ animation:badge-used .85s ease-out forwards; }
 .badge.fx-used::after{ animation:strike-in .85s ease-out backwards; }
 @keyframes badge-used{
@@ -179,9 +160,9 @@ body::after{
 .badge.fx-restored{ animation:badge-restored .85s ease-out forwards; }
 .badge.fx-restored::after{ animation:strike-out .5s ease-out forwards; }
 @keyframes badge-restored{
-  0%  { filter:grayscale(1);   opacity:0.5; transform:scale(1);    box-shadow:0 0 0 rgba(111,221,139,0); }
-  22% { filter:grayscale(0.3); opacity:1;   transform:scale(1.28); box-shadow:0 0 14px 4px rgba(111,221,139,0.9); }
-  100%{ filter:grayscale(0);   opacity:1;   transform:scale(1);    box-shadow:0 0 0 rgba(111,221,139,0); }
+  0%  { filter:grayscale(1);   opacity:0.5; transform:scale(1);    box-shadow:0 0 0 rgba(62,198,224,0); }
+  22% { filter:grayscale(0.3); opacity:1;   transform:scale(1.28); box-shadow:0 0 14px 4px rgba(62,198,224,0.9); }
+  100%{ filter:grayscale(0);   opacity:1;   transform:scale(1);    box-shadow:0 0 0 rgba(62,198,224,0); }
 }
 @keyframes strike-out{ 0%{ opacity:1; transform:scale(1); } 100%{ opacity:0; transform:scale(1.4); } }
 
@@ -200,9 +181,9 @@ body::after{
 /* ---- score ---- */
 .score{
   text-align:right; white-space:nowrap;
-  font-family:var(--font-display); font-weight:600; font-size:44px; line-height:0.8; padding-top:5px;
+  font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:40px; line-height:0.8; padding-top:4px;
 }
-.row.is-leader .score{ color:var(--gold); font-size:48px; }
+.row.is-leader .score{ color:var(--gold); font-size:44px; }
 .score.pop{ animation:score-pop .5s cubic-bezier(.3,1.4,.4,1); }
 @keyframes score-pop{ 0%{transform:scale(1);} 35%{transform:scale(1.25);} 100%{transform:scale(1);} }
 
@@ -224,8 +205,8 @@ body::after{
 .row.fx-crowned{ animation:fx-crowned 1.6s cubic-bezier(.3,1.4,.4,1); }
 .row.fx-crowned::after{
   content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:4;
-  background:radial-gradient(ellipse at center, rgba(245,180,0,0.38), transparent 72%);
-  box-shadow:inset 0 0 0 2px rgba(245,180,0,0.9);
+  background:radial-gradient(ellipse at center, rgba(231,183,64,0.38), transparent 72%);
+  box-shadow:inset 0 0 0 2px rgba(231,183,64,0.9);
   animation:fx-wash 1.6s ease-out forwards;
 }
 @keyframes fx-crowned{ 0%{transform:scale(1);} 30%{transform:scale(1.05);} 100%{transform:scale(1);} }
@@ -245,7 +226,8 @@ body::after{
 /* ---------- splash: big screen or remote? ----------
    index.html's first script adds .choosing to <html> every time the page opens (unless ?display). The splash sits
    outside #stage, so it sizes itself to the screen (it must work on a phone held upright too). While it is up,
-   nothing else on the page shows or takes a tap: not the board, the chip, a dialog, a toast or confetti. */
+   nothing else on the page shows or takes a tap: not the board, the chip, a dialog, a toast or confetti.
+   Its type, corners and teal remote are Beat the Clock's, so both apps start the same way. */
 .splash{ display:none; }
 html.choosing .splash{
   position:fixed; inset:0; z-index:10002; display:flex; overflow-y:auto;
@@ -264,22 +246,24 @@ html.choosing body > :not(.splash){ visibility:hidden; }
   transition:border-color .15s ease, transform .08s ease;
 }
 .splash-choice:focus-visible{ border-color:var(--gold); }
-.splash-choice.remote:focus-visible{ border-color:var(--green); }
+.splash-choice.remote:focus-visible{ border-color:var(--teal); }
 .splash-choice:active{ transform:scale(0.98); }
 .splash-icon{ font-size:2.4rem; line-height:1; }
 .splash-label{
-  font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:2.4rem; letter-spacing:0.02em; line-height:1;
+  font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:2rem; letter-spacing:0.03em; line-height:1;
   color:var(--gold);
 }
-.splash-choice.remote .splash-label{ color:var(--green); }
+.splash-choice.remote .splash-label{ color:var(--teal); }
 .splash-note{ max-width:30ch; color:var(--muted); font-size:0.9rem; line-height:1.4; }
 /* only with a mouse or trackpad (on a touch screen a hover sticks after a tap) */
 @media (hover: hover){
   .splash-choice:hover{ border-color:var(--gold); }
-  .splash-choice.remote:hover{ border-color:var(--green); }
+  .splash-choice.remote:hover{ border-color:var(--teal); }
 }
 
 /* ---------- dialogs ----------
-   The dialogs, the pairing dialog and its toast are in base.css. */
+   The dialogs, the pairing dialog and its toast are in base.css. Here: the title's size in this app's
+   display font, and the screen of a paused copy of the board. */
+.modal-title{ font-size:1.6rem; line-height:normal; }
 /* another copy of the board has the remote: this one is covered completely, so a stale board never shows */
 .modal-overlay.paused{ background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; }

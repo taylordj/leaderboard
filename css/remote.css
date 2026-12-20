@@ -1,7 +1,8 @@
 /* The phone remote (remote.html), in the board's style: a gold title and card panels. Portrait, one
    hand: every team fits on the screen (js/remote.js layoutTeams sizes the rows), with the Undo / Setup
    bar at the bottom within reach of a thumb. The page, its header, the room code box, the feedback line,
-   the buttons and the sheets are in base.css. */
+   the buttons and the sheets are in base.css; here are their titles' sizes for this app's display font,
+   and everything else on the remote. */
 
 :root{
   /* keep clear of the screen edges, which some phones curve or fade */
@@ -13,13 +14,17 @@
 
 fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 
+/* titles, in this app's display font */
+.rm-title{ font-size:1.7rem; letter-spacing:0.04em; }
+.rm-sheet-title{ font-size:1.5rem; letter-spacing:0.04em; line-height:1; }
+
 /* ---------- scoring ---------- */
 .rm-pad{ gap:8px; }
 
 /* the board is hiding its scores: say so, and what the next tap of Next reveals */
 .rm-hidden{
   flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px;
-  background:var(--gold-soft); border:1px solid rgba(245,180,0,0.45); border-radius:14px;
+  background:var(--gold-soft); border:1px solid rgba(231,183,64,0.45); border-radius:14px;
 }
 .rm-hidden-text{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
 .rm-hidden-state{ font-size:0.74rem; font-weight:700; color:var(--gold); }
@@ -74,13 +79,13 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 .tm-name-text{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .tm-more{ flex:none; font-size:1.2em; font-weight:800; line-height:1; color:var(--gold); }
 /* during the reveal: a ✓ before each team already revealed on the TV */
-.tm-tick{ font-weight:800; color:var(--green); }
-.tm.shown .tm-name::before{ content:"✓"; flex:none; font-weight:800; color:var(--green); }
+.tm-tick{ font-weight:800; color:var(--teal); }
+.tm.shown .tm-name::before{ content:"✓"; flex:none; font-weight:800; color:var(--teal); }
 .tm-meta{ display:contents; }   /* the place (and, when roomy, the powerups) under the name */
 .tm-pus{ display:none; gap:5px; }
 .tm-pu{ font-size:0.95rem; line-height:1; }
 .tm-pu.used{ filter:grayscale(1); opacity:0.35; }
-.tm-num{ grid-area:num; font-family:var(--font-display); font-weight:600; font-size:1.9rem; line-height:0.8; padding-top:4px; }
+.tm-num{ grid-area:num; font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:1.75rem; line-height:0.8; padding-top:3px; }
 .tm-num.pending{ color:var(--gold); }   /* a tap the board has not confirmed yet */
 
 .tm-btn{
@@ -90,7 +95,7 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
   transition:transform .08s ease, background .15s ease;
 }
 .tm-btn:active{ transform:scale(0.94); background:var(--raised); }
-.tm-btn.plus{ color:var(--green); }
+.tm-btn.plus{ color:var(--teal); }
 .tm-btn.minus{ color:var(--red); }
 
 .rm-team-grid.roomy .tm{ gap:6px; padding:7px 7px 7px 0; }
@@ -98,7 +103,7 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 .rm-team-grid.roomy .tm-meta{ grid-area:meta; display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; }
 .rm-team-grid.roomy .tm-pus{ display:flex; flex-wrap:wrap; gap:3px 4px; }   /* many powerups wrap onto a second line */
 .rm-team-grid.roomy .tm-name{ font-size:1.15rem; }
-.rm-team-grid.roomy .tm-num{ font-size:2.5rem; }
+.rm-team-grid.roomy .tm-num{ font-size:2.3rem; }
 .rm-team-grid.roomy .tm-btn{ font-size:1.2rem; }
 
 .rm-team-grid:is(.tile, .mini) .tm-open{ grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"name num"; }
@@ -107,18 +112,18 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 .rm-team-grid.tile .tm{ grid-template-columns:1fr 1fr; grid-template-rows:auto minmax(0, 1fr); gap:3px; padding:3px 4px 4px 4px; }
 .rm-team-grid.tile .tm-open{ grid-column:1 / -1; padding:0 2px 0 4px; }
 .rm-team-grid.tile .tm-name{ font-size:0.82rem; }
-.rm-team-grid.tile .tm-num{ font-size:1.3rem; padding-top:2px; }
+.rm-team-grid.tile .tm-num{ font-size:1.2rem; padding-top:2px; }
 .rm-team-grid.tile .tm-btn{ font-size:0.88rem; border-radius:8px; }
 
 .rm-team-grid.mini .tm{ grid-template-columns:minmax(0, 1fr) 34px 34px; gap:3px; padding:3px 3px 3px 0; }
 .rm-team-grid.mini .tm-open{ column-gap:4px; padding:0 2px 0 6px; }
 .rm-team-grid.mini .tm-name{ font-size:0.76rem; }
-.rm-team-grid.mini .tm-num{ font-size:1.1rem; padding-top:2px; }
+.rm-team-grid.mini .tm-num{ font-size:1rem; padding-top:2px; }
 .rm-team-grid.mini .tm-btn{ font-size:0.78rem; border-radius:7px; }
 
 /* the Undo / Setup bar at the bottom */
 .rm-bar{ flex:0 0 auto; display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr); gap:10px; }
-.rm-plus{ background:var(--green-soft); border-color:var(--green); color:var(--green); }
+.rm-plus{ background:var(--teal-soft); border-color:var(--teal); color:var(--teal); }
 .rm-minus{ background:var(--red-soft); border-color:var(--red); color:var(--red); }
 .rm-danger{ width:100%; border-color:rgba(255,92,122,0.5); color:var(--red); }
 .rm-undo{ min-width:0; }
@@ -136,7 +141,7 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 /* ---------- one team ---------- */
 .rm-team-head{ display:flex; align-items:center; gap:12px; padding:2px 2px 2px 12px; border-left:5px solid var(--team, var(--line-2)); }
 .rm-team-name{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1.25rem; font-weight:800; }
-.rm-team-score{ flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:2.6rem; line-height:0.8; padding-top:5px; }
+.rm-team-score{ flex:0 0 auto; font-family:var(--font-display); font-weight:var(--font-display-weight); font-size:2.4rem; line-height:0.8; padding-top:4px; }
 .rm-team-score.pending{ color:var(--gold); }
 #rmTeamFields > * + *{ margin-top:10px; }
 #rmTeamFields .field-label{ margin-bottom:0; }   /* the 10px above is the only gap, under labels too */
@@ -209,7 +214,7 @@ fieldset{ min-width:0; min-inline-size:0; margin:0; padding:0; border:0; }
 .rm-swatch.current{ border-color:var(--text); box-shadow:0 0 0 3px rgba(255,255,255,0.18); }
 .rm-swatch.taken::after{   /* another team has this colour: a small dark dot in the middle */
   content:""; position:absolute; left:50%; top:50%; width:26%; height:26%; transform:translate(-50%, -50%);
-  border-radius:50%; background:rgba(10,14,26,0.75);
+  border-radius:50%; background:rgba(11,13,20,0.75);
 }
 
 .rm-conn{ font-size:0.9rem; color:var(--muted); }

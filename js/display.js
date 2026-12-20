@@ -199,7 +199,7 @@ function patchRow(row, team, info, maxScore, powerKey, view){
   if(revealed){
     animateNumber(scoreEl, 0, team.score);        // a revealed score counts up from 0
   } else if(prev !== team.score){
-    // points won: a confident pulse and a green wash. Points lost: a rattle and a red wash.
+    // points won: a confident pulse and a teal wash. Points lost: a rattle and a red wash.
     animateNumber(scoreEl, prev, team.score);
     restartAnimation(scoreEl, 'pop');
     playOnce(row, team.score > prev ? 'fx-gain' : 'fx-loss', 1000, ['fx-gain', 'fx-loss']);
@@ -332,7 +332,7 @@ function playReorder(before){
 }
 
 // Confetti over the whole screen for the winner: the confetti from util.js, in the board's colours.
-const CONFETTI_COLOURS = ['#F5B400', '#FFFFFF', ...PALETTE];
+const CONFETTI_COLOURS = ['#E7B740', '#FFFFFF', ...PALETTE];
 const celebrate = () => confetti($('confettiLayer'), CONFETTI_COLOURS);
 
 // ================================================================ fitting the screen

@@ -1,8 +1,11 @@
 # Dan's Quiz Leaderboard
 
-A live leaderboard for a quiz night: the board goes on the TV, and you run it from your phone.
+A live leaderboard for a quiz night: the board goes on the TV, and you run it from your phone. Tap to score a team
+and the board re-ranks itself. At the end, reveal the final standings one place at a time, from last to first.
 
-![The board on a TV, with six teams ranked by score, and the remote on a phone beside it](docs/screenshot.png)
+**Play it:** <https://taylordj.github.io/leaderboard/>
+
+![A quiz in progress: the board on the TV ranks six teams by score, with their powerups, and the phone remote beside it has just given Mince Spies a point](docs/screenshot.png)
 
 ## Quick start
 
